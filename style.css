@@ -1,0 +1,141 @@
+/* Estilos Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #2e7d32; /* Fundo Verde padrão */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen {
+    display: none; /* Esconde todas as telas por padrão */
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: block; /* Mostra apenas a tela ativa */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #388e3c;
+}
+
+/* Tela 1 - Estilo Especial (Fundo com imagem de soja e caixa central) */
+#tela1-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('https://images.unsplash.com/photo-1599940824399-b87987ceb72a?q=80&w=1200') no-repeat center center/cover;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.caixa-entrar {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Tela 2 - Estilo Diferenciado */
+#tela2 {
+    background-color: #e8f5e9; 
+    border: 5px solid #4caf50;
+}
+
+/* Gráficos simulados na Tela 3 */
+.grafico-barra {
+    background: #e0e0e0;
+    border-radius: 5px;
+    margin: 15px 0;
+    text-align: left;
+    overflow: hidden;
+}
+.progresso {
+    background: #4caf50;
+    color: white;
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+/* Contêiner de Vídeos */
+.video-container {
+    margin-top: 15px;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Formulário de Relatório na Tela 5 */
+.grid-perguntas {
+    text-align: left;
+    margin-top: 15px;
+}
+.pergunta {
+    margin-bottom: 15px;
+}
+.pergunta label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    color: #2e7d32;
+}
+.pergunta textarea, .pergunta input, .pergunta select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+/* Lista de Dicas na Tela 7 */
+.lista-dicas {
+    text-align: left;
+    margin-top: 20px;
+}
+.item-dica {
+    background: #f1f8e9;
+    border-left: 5px solid #81c784;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 0 8px 8px 0;
+}
+.item-dica strong {
+    color: #2e7d32;
+}

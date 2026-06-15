@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Soja no Brasil - Completo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tela1-bg" class="screen-wrapper">
+        <div id="tela1" class="caixa-entrar">
+            <h2>Portal da Soja</h2>
+            <p>Acompanhe a evolução do grão no Brasil.</p>
+            <button onclick="mudarTela('tela2')">Entrar</button>
+        </div>
+    </div>
+
+    <div id="tela2" class="screen">
+        <h1>Seja Bem-Vindo!</h1>
+        <p style="margin-top: 15px; font-size: 18px;">Você está no painel informativo sobre a cultura da soja.</p>
+        <button onclick="mudarTela('tela3')">Próximo</button>
+    </div>
+
+    <div id="tela3" class="screen">
+        <h2>Gráficos: A Soja no Brasil</h2>
+        <p>Produção estimada por região (Simulação):</p>
+        
+        <div class="grafico-barra">
+            <div class="progresso" style="width: 85%;">Centro-Oeste - 85%</div>
+        </div>
+        <div class="grafico-barra">
+            <div class="progresso" style="width: 60%;">Sul - 60%</div>
+        </div>
+        <div class="grafico-barra">
+            <div class="progresso" style="width: 40%;">Nordeste (Matopiba) - 40%</div>
+        </div>
+
+        <button onclick="mudarTela('tela4')">Abrir</button>
+    </div>
+
+    <div id="tela4" class="screen">
+        <h2>Tudo Sobre a Soja</h2>
+        <p style="text-align: justify; margin-top: 10px;">
+            A soja é um dos grãos mais importantes para a economia brasileira. Ela é utilizada para a produção de óleo de cozinha, ração animal, biodiesel e diversos produtos industriais.
+        </p>
+        
+        <h3 style="margin-top: 20px;">Vídeo Prático de Manejo</h3>
+        <div class="video-container">
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/V6h-QYI81pY" title="Vídeo Prático" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <button onclick="mudarTela('tela5')">Próximo</button>
+    </div>
+
+    <div id="tela5" class="screen">
+        <h2>Relatório de Plantio</h2>
+        <p>Preencha os dados da sua última safra:</p>
+        
+        <form onsubmit="salvarRelatorio(event)" class="grid-perguntas">
+            <div class="pergunta">
+                <label>Onde você plantou?</label>
+                <input type="text" placeholder="Ex: Município / Estado ou Nome da Fazenda" required>
+            </div>
+            
+            <div class="pergunta">
+                <label>Quanto gastou (R$)?</label>
+                <input type="number" placeholder="Ex: 5000" required>
+            </div>
+            
+            <div class="pergunta">
+                <label>Que dia plantou?</label>
+                <input type="date" required>
+            </div>
+            
+            <div class="pergunta">
+                <label>Que dia colheu?</label>
+                <input type="date" required>
+            </div>
+            
+            <div class="pergunta">
+                <label>Rendeu ou não rendeu?</label>
+                <select required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="sim">Sim, superou as expectativas</option>
+                    <option value="dentro">Ficou dentro da média esperada</option>
+                    <option value="nao">Não rendeu o esperado</option>
+                </select>
+            </div>
+            
+            <button type="submit">Avançar para Vídeo Tutorial</button>
+        </form>
+    </div>
+
+    <div id="tela6" class="screen">
+        <h2>Fluência na Plantação de Soja</h2>
+        <p style="margin-bottom: 15px;">Assista ao vídeo abaixo para aprender técnicas avançadas, otimizar sua produção e entender como mexer com os recursos da lavoura:</p>
+        
+        <div class="video-container">
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/v9qO1vX4yic" title="Como melhorar a plantação" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <button onclick="mudarTela('tela7')">Próximo (Dicas Finais)</button>
+    </div>
+
+    <div id="tela7" class="screen">
+        <h2>Dicas Especiais de Cuidado</h2>
+        <p>Siga essas recomendações para melhorar os resultados da sua lavoura:</p>
+        
+        <div class="lista-dicas">
+            <div class="item-dica">
+                <strong>1. Análise do Solo:</strong> Faça sempre a análise química e física da terra antes de plantar para corrigir a acidez e aplicar os nutrientes certos.
+            </div>
+            <div class="item-dica">
+                <strong>2. Escolha de Sementes:</strong> Utilize sementes certificadas e tratadas, adequadas ao clima e ao período de chuvas da sua região.
+            </div>
+            <div class="item-dica">
+                <strong>3. Controle de Pragas e Plantas Daninhas:</strong> Monitore o campo semanalmente para combater a lagarta-da-soja, o percevejo e evitar o mato que rouba nutrientes.
+            </div>
+            <div class="item-dica">
+                <strong>4. Espaçamento Correto:</strong> Mantenha o espaçamento recomendado entre linhas para que cada planta receba luz solar e ventilação ideais.
+            </div>
+        </div>
+
+        <button onclick="reiniciarPainel()">Reiniciar Painel</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
